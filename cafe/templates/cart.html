@@ -1,0 +1,21 @@
+<h2>Your Cart</h2>
+<ul>
+  {% for item in items %}
+    <li>{{ item.title }} x {{ item.quantity }} — R{{ item.subtotal }}</li>
+  {% endfor %}
+</ul>
+<p>Total: R{{ total }}</p>
+
+<!-- Cart -->
+<a href="javascript:void(0);" onclick="toggleCart()"> View Cart</a>
+
+<!-- Sidebar -->
+<div id="cartSidebar" class="cart-sidebar">
+  
+</div>
+
+<script>
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+}
+</script>

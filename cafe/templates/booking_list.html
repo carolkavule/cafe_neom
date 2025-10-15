@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<section id="bookings">
+    <h2>Recent Bookings</h2>
+
+
+    {% if bookings %}
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Guests</th>
+        </tr>
+        
+        {% for boooking in bookings %}
+
+        <tr>
+            <td>{{ booking.name }}</td>
+            <td>{{ booking.email }}</td>
+            <td>{{ booking.date }}</td>
+            <td>{{ booking.time }}</td>
+            <td>{{ booking.guests }}</td>
+        </tr>
+       {% endfor %}
+    </table>
+    {% else %}
+
+    <p>No bookings yet.</p>
+    {% endif%}
+
+</section>
+{% endblock %}

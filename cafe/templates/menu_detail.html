@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<article id="menu-detail">
+  <h2 class="major">{{ item.name }}</h2>
+
+{% if item.image %}
+  <img src="{{ item.image.url }}" alt="{{ item.name }}">
+{% else %}
+  <p>No image available</p>
+{% endif %}
+  <p><strong>Category:</strong> {{ item.get_category_display }}</p>
+  <p><strong>Price:</strong> R{{ item.price }}</p>
+  <p>{{ item.description }}</p> 
+
+<form action="{% url 'add_to_cart' item.id %}" method="post">
+  {% csrf_token %}
+  <button type="submit">Add to Cart</button>
+</form>
+
+  <ul class="actions">
+    <li><a href="{% url 'home' %}" class="button">Back to Menu</a></li>
+  </ul>
+</article>
+{% endblock %}

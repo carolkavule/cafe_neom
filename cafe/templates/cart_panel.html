@@ -1,0 +1,29 @@
+<div id="cart-panel" class="cart-panel">
+    <h3><span class="fa fa-shopping-cart cart-panel-icon" aria-hidden="true" style="margin-right:0.5rem"></span>Your Cart</h3>
+    <div class="cart-items">
+        {% if cart_items %}
+            {% for it in cart_items %}
+            <div class="cart-item neo-card">
+                <img src="{{ it.image_url }}" alt="{{ it.title }}" class="cart-item-img"/>
+                <div class="cart-item-info">
+                    <div class="cart-item-title">{{ it.title }}</div>
+                    <div class="cart-item-qty">Qty: {{ it.qty }}</div>
+                    <div class="cart-item-sub">R{{ it.subtotal }}</div>
+                </div>
+                <div class="cart-item-actions">
+                    <form method="post" action="{% url 'add_to_cart' it.id %}" class="ajax-cart-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="_remove" value="1">
+                        <button type="submit" class="small button">-</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">Your cart is empty</p>
+            <p>Add items from the menu to get started.</p>
+        {% endif %}
+    </div>
+    <div class="cart-total">Total: R{{ cart_total }}</div>
+    <a href="{% url 'view_cart' %}" class="checkout-btn button primary">Checkout</a>
+</div>

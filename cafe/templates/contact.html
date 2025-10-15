@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<article id="contact">
+  <h2 class="major">Contact Us</h2>
+
+  <p>We’d love to hear from you — whether it’s feedback, a question, or just a hello </p>
+
+  {% if messages %}
+    {% for message in messages %}
+      {% if message == "contact-success" %}
+        <div class="message-box">
+          <p>Thanks for reaching out! We’ll get back to you soon </p>
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" action="#contact">
+    {% csrf_token %}
+    <div class="fields">
+      <div class="field half">
+        {{ contact_form.name.label_tag }}
+        {{ contact_form.name }}
+      </div>
+      <div class="field half">
+        {{ contact_form.email.label_tag }}
+        {{ contact_form.email }}
+      </div>
+      <div class="field">
+        {{ contact_form.message.label_tag }}
+        {{ contact_form.message }}
+      </div>
+    </div>
+    <ul class="actions">
+      <li><input type="submit" name="contact_submit" value="Send Message" class="primary" /></li>
+      <li><input type="reset" value="Reset" /></li>
+    </ul>
+  </form>
+
+  <ul class="icons">
+    <li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+    <li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+    <li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+    <li><a href="#" class="icon brands fa-pinterest"><span class="label">Pinterest</span></a></li>
+  </ul>
+</article>
+<footer id="footer">
+						<p class="copyright">&copy; Cafe Neom | 2025.</p>
+</footer>
+
+{% endblock %}

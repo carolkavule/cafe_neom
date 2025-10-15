@@ -1,0 +1,263 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Neom</title>
+    <link rel="stylesheet" href="{% static 'css/fontawesome-all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <noscript><link rel="stylesheet" href="{% static 'css/noscript.css' %}" /></noscript>
+</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<video class="video-bg" autoplay muted loop playsinline src="{% static "images/bgv.mp4" %}"></video>
+
+
+				<!-- Header -->
+					<header id="header">
+							
+							<div style="position: absolute; top: 20px; left: 20px; z-index: 1000;">
+								<a href="{% url 'dashboard1:dashboard1' %}" class="dashboard-button">DASHBOARD</a>
+								<a href="{% url 'signup' %}" class="dashboard-button">Sign up</a>
+							</div>
+									
+
+
+										<!-- Cart-->
+										<div style="position: absolute; top: 20px; right: 20px; z-index: 1000;">
+												<a href="javascript:void(0);" onclick="toggleCart()" class="cart-link" aria-label="Toggle cart">
+													<span class="fa fa-shopping-cart cart-icon" aria-hidden="true"></span>
+													<span class="cart-count">{{ cart_count }}</span>
+												</a>
+										</div>
+
+										{% include 'cart_panel.html' %}
+
+						<div class="logo">
+							  <img src="{% static 'images/logo.png'%}" alt="logo" style="width: 150px; height:auto;">
+						</div>
+
+						<div class="content">
+							<div class="inner">
+								<h1>{{ site_title }}</h1>
+								<p>More than coffee. It’s connection, comfort, and conversation.<br />
+								Welcome To Cafe Neom- Your cozy Corner for handcrafted coffee with fresh flavors, <br> and creative Calm. Sip, savor, and stay inspired in every moment</p>
+							</div>
+						</div>
+						<nav>
+							<ul>
+								<li><a href="#intro">Home</a></li>
+                                <li><a href="#work">Menu</a></li>
+                                <li><a href="#about">Our Story</a></li>
+                                <li><a href="#contact">Contact</a></li>
+                                <li><a href="#booking">Book a Table</a></li>
+								<li><a href="{% url 'review_list' %}">Reviews</a></li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Main -->
+					<div id="main">
+						{% block content %}
+
+						<!-- Intro -->
+							<article id="intro">
+								<h2 class="major">Welcome</h2>
+								<span class="image main"><img src="images/pic01.jpg" alt="" /></span>
+								<p>Step into a space where every sip sparks a story.</p>
+								<p>At Café Neom, we believe coffee is more than a drink—it’s a moment, a mood, a memory in the making. Whether</p>
+	                        </article>
+
+						<!-- Work -->
+						  <article id="work">
+                                    <h2 class="major">Menu</h2>
+                                    {% for item in menu_items %}
+									<div class="menu-card" onclick="openModal('{{ item.id }}')">
+                                        <h3>{{ item.title }}</h3>
+                                        <p>{{ item.description }}</p>
+                                        <p>Price: R{{item.price }}</p>
+									</div>
+
+									<!--Modal-->
+									<div id="modal-{{ item.id }}" class="modal">
+                                        	<div class="modal-content">
+                                        		<span class="close" onclick="closeModal('{{ item.id }}')">&times;</span>
+                                        		<h3>{{ item.title }}</h3>
+                                        		{% if item.image %}
+                                        		<img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-image">
+                                        		{% endif %}
+                                        		<p>{{ item.description }}</p>
+                                        		<p><strong>Price:</strong> R{{ item.price }}</p>
+                                        		<form method="post" action="{% url 'add_to_cart' item.id %}">
+                                        			{% csrf_token %}
+                                        			<button type="submit" class="button">Add to Cart</button>
+                                        		</form>
+                                        	</div>
+									</div>
+                                    {% empty %}
+                                        <p>No menu items yet.</p>
+                                    {% endfor %}
+                                </article>
+
+						<!-- About -->
+							<article id="about">
+								<h2 class="major">About</h2>
+								<span class="image main"><img src="images/pic03.jpg" alt="" /></span>
+								<p>Café Neom isn’t just a coffee spot—it’s a story in every sip. Rooted in warmth, 
+                                    creativity, and connection, we blend bold brews with imaginative flavors to spark curiosity and comfort. 
+                                    From velvety lattes to vibrant fruit infusions, each drink is crafted with care and a touch of magic. Whether you’re here to dream, create, or simply unwind, 
+                                    Café Neom is your cozy corner of inspiration—where taste meets storytelling.</p>
+							</article>
+
+						<!-- Contact -->
+
+						<article id="contact">
+							<h2 class="major">Contact Us</h2>
+
+							{% if messages %}
+							  <ul class="messages">
+							   {% for message in messages %}	
+								<li>{{ message }}</li>
+							  {% endfor %}	
+							  </ul>
+							{% endif %}
+
+							 
+							   <div id="success-message" class="message-box" data-show="{% if messages %} true{% else %}false{% endif %}" style="display:none">
+								<p>Thanks for reaching out! we'll get back to you soon.</p>
+							   </div>
+
+							   <!-- Contact Form -->
+								<form method="post" action="#contact">
+									{% csrf_token %}
+									<div class="fields">
+										<div class="fields">
+											<div class="field half">
+												{{ contact_form.name.label_tag }}
+												{{ contact_form.name }}
+											</div>
+											<div class="field half">
+												{{ contact_form.email.label_tag }}
+												{{ contact_form.email }}
+											</div>
+											<div class="field half">
+												{{ contact_form.message.label_tag }}
+												{{ contact_form.message }}
+											</div>
+										</div>
+										<ul class="actions">
+											<li><input type="submit" name="contact_submit" value="Send Message" class="primary"></li>
+											<li><input type="reset" value="Reset"></li>
+										</ul>
+									</div>
+								</form>
+						</article>
+
+						<!-- Booking -->
+
+						<div id="booking-success" class="message-box"  style="display:none">
+								<p>Your table is booked! We’ll be in touch soon ☕</p>
+						</div>
+
+						<article id="booking">
+							<h2 class="major">Book a Table</h2>
+							<form method="post" action="#booking">
+								{% csrf_token %}
+										<div class="fields">
+											<div class="field half">
+												{{ form.name.label_tag }}
+												{{ form.name }}
+											</div>
+											<div class="field half">
+												{{ form.email.label_tag }}
+												{{ form.email }}
+											</div>
+											<div class="field half">
+												{{ form.date.label_tag }}
+												{{ form.date }}
+											</div>
+											<div class="field half">
+												{{ form.time.label_tag }}
+												{{ form.time }}
+											</div>
+											<div class="field half">
+												{{ form.guests.label_tag }}
+												{{ form.guests }}
+											</div>
+										</div>
+
+								<ul class="actions">
+									<li><input type="submit" name="book_submit" value="Book" class="primary"></li>
+									<li><input type="reset" value="Reset"></li>
+								</ul>
+							</form>
+						</article>
+
+
+								<ul class="icons">
+									<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+									<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+									<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+								</ul>
+							</article>
+					{% endblock %}
+			</div>
+
+
+		<!-- BG -->
+			<div id="bg"></div>
+
+		<!-- Scripts -->
+			<script src="{% static 'js/jquery.min.js' %}"></script>
+			<script src="{% static 'js/browser.min.js' %}"></script>
+			<script src="{% static 'js/breakpoints.min.js' %}"></script>
+			<script src="{% static 'js/util.js' %}"></script>
+			<script src="{% static 'js/main.js' %}"></script>
+			<script src="{% static 'js/cart.js' %}"></script>
+
+		<!-- Footer -->
+					<footer id="footer">
+						<p class="copyright">&copy; Cafe Neom | 2025.</p>
+					</footer>
+
+<script>
+  function openModal(id) {
+    const modal = document.getElementById("modal-" + id);
+    if (modal) {
+      modal.style.display = "block";
+    }
+  }
+
+  function closeModal(id) {
+    const modal = document.getElementById("modal-" + id);
+    if (modal) {
+      modal.style.display = "none";
+    }
+  }
+
+
+  window.addEventListener("click", function(event) {
+    const modals = document.querySelectorAll(".modal");
+    modals.forEach(function(modal) {
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  });
+
+</script>
+
+<script>
+function toggleCart() {
+	const panel = document.getElementById('cart-panel');
+	if (!panel) return;
+	panel.classList.toggle('open');
+}
+</script>
+	</body>
+</html>

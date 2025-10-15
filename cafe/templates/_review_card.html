@@ -1,0 +1,22 @@
+<div class="review-card neo-card review-vertical">
+  <div class="review-comment">{{ review.comment }}</div>
+  <div class="review-author-block">
+    <div class="review-author">— {{ review.customer_name }}</div>
+    <div class="review-date">{{ review.created_at|date:"F j, Y" }}</div>
+  </div>
+  <div class="review-rating" aria-hidden="true">
+    {% for _ in "12345"|make_list %}
+      {% if forloop.counter <= review.rating %}
+        <span class="fas fa-star star filled" aria-hidden="true"></span>
+      {% else %}
+        <span class="far fa-star star empty" aria-hidden="true"></span>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if user.is_staff and not review.approved %}
+    <div class="review-approve">
+      <a href="{% url 'approve_review' review.id %}" class="button small">Approve</a>
+    </div>
+  {% endif %}
+</div>

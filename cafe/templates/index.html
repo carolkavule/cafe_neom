@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- Header -->
+<header id="header">
+    <div class="logo">
+        <img src="{% static 'images/logo.png'%}" alt="logo" style="width: 150px; height:auto;">
+    </div>
+   
+    
+    <div class="content">
+        <div class="inner">
+            <h1>{{ site_title }}</h1>
+            <p>More than coffee. It’s connection, comfort, and conversation.<br />
+            More than coffee. It’s connection, comfort, and conversation.</p>
+        </div>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#intro">Home</a></li>
+            <li><a href="#work">Menu</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#booking">Book a Table</a></li>
+            <li><a href="{% url 'review_list' %}">Reviews</a></li>
+        </ul>
+    </nav>
+</header>
+
+<article id="intro">
+    <h2 class="major">Welcome</h2>
+    <p>Handcrafted coffee, fresh flavors, and cozy vibes. You can even handle short morning meetings</p>
+</article>
+
+<article id="work">
+
+    <h2 class="major">Menu</h2>
+    {% for item in menu_items %}
+
+     <h3>{{ item.title }}</h3>
+     <p>{{ item.description}}</p>
+     <p>Price: {{ item.price }}</p>
+    {% empty %}
+     <p>No menu items yet. </p>
+    {% endfor %}  
+</article>
+
+<!-- About-->
+<article id="about">
+    <h2>Our Story</h2>
+    <p>Café Neom isn’t just a coffee spot—it’s a story in every sip. Rooted in warmth, 
+    creativity, and connection, we blend bold brews with imaginative flavors to spark curiosity and comfort. 
+    From velvety lattes to vibrant fruit infusions, each drink is crafted with care and a touch of magic.
+     Whether you’re here to dream, create, or simply unwind, 
+    Café Neom is your cozy corner of inspiration—where taste meets storytelling.</p>
+</article>
+
+
+
+
+<!-- Contact-->
+
+<article id="contact">
+    <h2 class="major">Book a Table</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Book</button>
+    </form>
+</article>
+
+<section id="reviews" class="main style1">
+    <div class="content">
+        <header>
+            <h2>Customer Reviews</h2>
+        </header>
+        {% for review in reviews %}
+            <blockquote>
+                <strong>{{ review.customer_name }}</strong> ({{ review.rating }}★)<br>
+                <em>{{ review.comment }}</em><br>
+                <small>{{ review.created_at|date:"F j, Y" }}</small>
+            </blockquote>
+        {% empty %}
+            <p>No reviews yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+	<!-- Footer -->
+					<footer id="footer">
+						<p class="copyright">&copy; Cafe Neom | 2025</a>.</p>
+					</footer>
+
+
+{% endblock %} 

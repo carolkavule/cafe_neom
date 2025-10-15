@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="main style1">
+  <div class="content">
+    <a href="/" class="reviews-exit" aria-label="Close reviews">&times;</a>
+    <header>
+      <h2>Customer Reviews</h2>
+    </header>
+
+    <div class="carousel-container">
+      <button class="carousel-btn prev-btn" aria-label="Previous">‹</button>
+
+      <div class="carousel-container-inner" style="overflow:hidden;">
+        <div class="carousel-track">
+          {% for review in reviews %}
+            <div class="carousel-slide">
+              {% include '_review_card.html' with review=review %}
+            </div>
+          {% empty %}
+            <div class="carousel-slide"><p>No reviews yet.</p></div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button class="carousel-btn next-btn" aria-label="Next">›</button>
+    </div>
+
+    <div class="carousel-dots" aria-hidden="false"></div>
+
+  </div>
+</section>
+
+
+<script src="{% static 'js/review-carousel.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<article id="signup">
+  <h2>Sign Up</h2>
+
+  <section>
+    <form method="post">
+      {% csrf_token %}
+      <div>
+        <label for="{{ form.username.id_for_label }}">Username:</label>
+        {{ form.username }}
+      </div>
+      <div>
+        <label for="{{ form.email.id_for_label }}">Email:</label>
+        {{ form.email }}
+      </div>
+      <div>
+        <label for="{{ form.password1.id_for_label }}">Password:</label>
+        {{ form.password1 }}
+      </div>
+      <div>
+        <label for="{{ form.password2.id_for_label }}">Confirm Password:</label>
+        {{ form.password2 }}
+      </div>
+      <button type="submit">Sign Up</button>
+    </form>
+  </section>
+
+  {% if messages %}
+    <section>
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </section>
+  {% endif %}
+</article>
+
+<script>
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    var article = document.getElementById('signup');
+    if (!article) return;
+
+   
+    document.body.classList.add('is-article-visible');
+
+    var header = document.getElementById('header');
+    var footer = document.getElementById('footer');
+    if (header) header.style.display = 'none';
+    if (footer) footer.style.display = 'none';
+
+    
+    var main = document.getElementById('main');
+    if (main) {
+      main.style.display = 'block';
+      
+      var articles = main.querySelectorAll('article');
+      articles.forEach(function(a){
+        if (a !== article) {
+          a.style.display = 'none';
+          a.classList.remove('active');
+        }
+      });
+
+      article.style.display = 'block';
+      article.classList.add('active');
+
+     
+      window.scrollTo(0,0);
+      try { location.hash = '#signup'; } catch(e){}
+    }
+  });
+</script>
+
+{% endblock %}
